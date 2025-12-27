@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model movies {
+  id             Int      @id @default(autoincrement())
+  title          String   @default("") @db.VarChar(100)
+  poster_path    String   @unique @default("posters/no_image_available.jpg")
+  path           String?  @unique
+  score          Float?   @db.Real
+  nation         String   @db.VarChar(50)
+  aired          Int?
+  lastest_update DateTime @default(now()) @db.Timestamptz(6)
+  synopsis       String   @default("")
+  duration       Int?
+}
